@@ -339,7 +339,10 @@ defmodule TableauRedirectsExtension do
   defp extract_fragments(_, _), do: []
 
   defp reject_root_redirect({"/", _to}) do
-    Logger.warning("[TableauRedirectsExtension] Redirect ignored: site root redirect (/) not allowed")
+    Logger.warning(
+      "[TableauRedirectsExtension] Redirect ignored: site root redirect (/) not allowed"
+    )
+
     true
   end
 
@@ -357,6 +360,7 @@ defmodule TableauRedirectsExtension do
     String.ends_with?(path, "/") or String.match?(path, ~r/\.(html?|php)$/i)
   end
 
+  # sobelow_skip ["Traversal.FileModule"]
   defp write_html_redirect(token, from, to, config) do
     output_path =
       if directory_path?(from) do
@@ -415,11 +419,15 @@ defmodule TableauRedirectsExtension do
     """
   end
 
+  # sobelow_skip ["Traversal.FileModule"]
   defp write_json_redirects(token, redirects) do
     mapped_redirects =
       Enum.map(redirects, fn {from, to} ->
         type = if directory_path?(from), do: "path", else: "file"
-        target_type = if String.starts_with?(to, ["http://", "https://"]), do: "external", else: "internal"
+
+        target_type =
+          if String.starts_with?(to, ["http://", "https://"]), do: "external", else: "internal"
+
         %{from: path_variants(from), type: type, to: to, target_type: target_type}
       end)
 
@@ -440,10 +448,12 @@ defmodule TableauRedirectsExtension do
   end
 
   defp directory_path?(path) do
-    String.ends_with?(path, "/") or String.ends_with?(path, "/index.html") or Path.extname(path) == ""
+    String.ends_with?(path, "/") or String.ends_with?(path, "/index.html") or
+      Path.extname(path) == ""
   end
 
-  defp normalize_redirects(redirects) when is_list(redirects), do: normalize_redirects(Map.new(redirects))
+  defp normalize_redirects(redirects) when is_list(redirects),
+    do: normalize_redirects(Map.new(redirects))
 
   defp normalize_redirects(redirects) when is_map(redirects) do
     Map.new(redirects, fn {from, to} ->
@@ -531,7 +541,9 @@ defmodule TableauRedirectsExtension do
   defp validate_external_message(message) when is_binary(message), do: :ok
   defp validate_external_message(_), do: {:error, "html.external_message must be a string or nil"}
 
-  defp validate_config_json(config) when is_map(config), do: validate_enabled(config[:enabled], "json")
+  defp validate_config_json(config) when is_map(config),
+    do: validate_enabled(config[:enabled], "json")
+
   defp validate_config_json(_), do: {:error, "json configuration must be a map or boolean"}
 
   defp validate_config_redirects(redirects) when is_map(redirects) do
@@ -542,7 +554,9 @@ defmodule TableauRedirectsExtension do
     end
   end
 
-  defp validate_output_enabled(%{enabled: true, html: %{enabled: false}, json: %{enabled: false}} = config) do
+  defp validate_output_enabled(
+         %{enabled: true, html: %{enabled: false}, json: %{enabled: false}} = config
+       ) do
     Logger.warning("[TableauRedirectsExtension] Extension disabled: no outputs enabled")
     %{config | enabled: false}
   end

@@ -142,10 +142,10 @@ Generates `redirects.json` in the output directory:
 
 ### JSON Fields
 
-- **from**: Array of URL paths that should redirect (all variants)
-- **type**: `"path"` for directory-style, `"file"` for files
-- **to**: Target URL (absolute path or full URL)
-- **target_type**: `"internal"` for same-site, `"external"` for full URLs
+- **`from`**: Array of URL paths that should redirect (all variants)
+- **`type`**: `"path"` for directory-style, `"file"` for files
+- **`to`**: Target URL (absolute path or full URL)
+- **`target_type`**: `"internal"` for same-site, `"external"` for full URLs
 
 ### Path Variants
 
@@ -170,8 +170,8 @@ config :tableau, :config,
   url: "https://example.com/blog/"
 ```
 
-The extension automatically prepends the base path to internal redirect targets
-in HTML files:
+The extension automatically prepends the base path to internal redirect
+targets in HTML files:
 
 - Redirect to `/post/` becomes `/blog/post/`
 - External URLs are not modified
@@ -182,7 +182,8 @@ JSON manifest contains paths without base path - consumers should handle this.
 
 ### Root Path Redirects
 
-Redirects from `/` are rejected with error (global config) or warning (content):
+Redirects from `/` are rejected with error (global config) or warning
+(content):
 
 ```elixir
 # This will fail validation
@@ -215,21 +216,21 @@ editor support. The schema uses JSON Schema draft 2020-12.
 
 ## Common Issues
 
-1. **Root path redirect rejected**: Cannot redirect from `/`. This would shadow
-   the site's home page.
+1. **Root path redirect rejected**: Cannot redirect from `/`. This would
+   shadow the site's home page.
 
 2. **Redirect loop detected**: A redirect target is also a redirect source.
    Check your redirect configuration for circular references.
 
-3. **Content exists at path**: Cannot create redirect when actual content exists
-   at that path. Content takes precedence.
+3. **Content exists at path**: Cannot create redirect when actual content
+   exists at that path. Content takes precedence.
 
 4. **HTML redirect not created for file type**: Only `.html`, `.htm`, `.php`
    files and directories get HTML redirects. Other file types only appear in
    JSON manifest.
 
-5. **Base path not applied**: HTML redirects automatically include base path for
-   internal targets. JSON consumers must handle base path themselves.
+5. **Base path not applied**: HTML redirects automatically include base path
+   for internal targets. JSON consumers must handle base path themselves.
 
 ## Resources
 

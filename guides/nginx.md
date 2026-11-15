@@ -1,4 +1,4 @@
-# Using Redirects with nginx
+# Using Redirects with `nginx`
 
 The JSON output from TableauRedirectsExtension can be used to generate nginx
 redirect rules.
@@ -35,10 +35,10 @@ The `redirects.json` file has the following structure:
 
 Fields:
 
-- **from:** array of URL paths that should redirect.
-- **type:** `"path"` = directory-like; `"file"` = exact file match.
-- **to:** destination URI.
-- **target_type:** `"internal"` = same-site path; `"external"` = full URL.
+- **`from`:** array of URL paths that should redirect.
+- **`type`:** `"path"` = directory-like; `"file"` = exact file match.
+- **`to`:** destination URI.
+- **`target_type`:** `"internal"` = same-site path; `"external"` = full URL.
 
 Directory-style entries include three variants (bare, trailing slash,
 index.html). File entries list only the exact path. Redirects are sorted by
@@ -116,7 +116,7 @@ fi
 nginx -t && echo "Config valid"
 ```
 
-Include the generated file in your nginx http context:
+Include the generated file in your nginx `http` context:
 
 ```nginx
 http {
@@ -152,21 +152,22 @@ nginx -s reload
 - Use `$uri` (not `$request_uri`) for normalized path matching without query
   strings
 - The `$is_args$args` suffix preserves original query strings in redirects
-- The `map` directive must be in the `http` context, not inside `server` blocks
+- The `map` directive must be in the `http` context, not inside `server`
+  blocks
 - Always validate generated config with `nginx -t` before reloading
 - The `if` directive should be the only statement in the `location` block to
   avoid unexpected behavior
 - All paths are normalized with leading slashes; directory paths include
   trailing slashes while file paths preserve their extensions
-- The generation script uses the `from` array to create exact-match entries for
-  all path variations
+- The generation script uses the `from` array to create exact-match entries
+  for all path variations
 - For large numbers of redirects (thousands+), consider performance testing
 - Add error handling to generation scripts to catch malformed JSON
 - nginx map syntax: keys and values are space-separated and terminated with
-  semicolons. The generator produces normalized URL paths suitable for use with
-  nginx `$uri`. When targeting nginx, ensure generated map keys are in the same
-  percent-encoded form nginx uses for `$uri` (do not blindly decode/re-encode).
-  If you manually edit the JSON or use it with nginx, ensure paths contain only
-  URL-safe characters. Map quoting and validation are nginx-specific concerns;
-  this JSON format is platform-agnostic and can be used with Caddy, Apache, or
-  custom Plug implementations.
+  semicolons. The generator produces normalized URL paths suitable for use
+  with nginx `$uri`. When targeting nginx, ensure generated map keys are in
+  the same percent-encoded form nginx uses for `$uri` (do not blindly
+  decode/re-encode). If you manually edit the JSON or use it with nginx,
+  ensure paths contain only URL-safe characters. Map quoting and validation
+  are nginx-specific concerns; this JSON format is platform-agnostic and can
+  be used with Caddy, Apache, or custom Plug implementations.
