@@ -31,7 +31,8 @@ defmodule TableauRedirectsExtensionTest do
     end
 
     test "normalizes html: false to disabled html config" do
-      assert {:ok, %{enabled: true, html: %{enabled: false}}} = Extension.config(enabled: true, html: false)
+      assert {:ok, %{enabled: true, html: %{enabled: false}}} =
+               Extension.config(enabled: true, html: false)
     end
 
     test "normalizes json: true to default json config" do
@@ -39,7 +40,8 @@ defmodule TableauRedirectsExtensionTest do
     end
 
     test "normalizes json: false to disabled json config" do
-      assert {:ok, %{enabled: true, json: %{enabled: false}}} = Extension.config(enabled: true, json: false)
+      assert {:ok, %{enabled: true, json: %{enabled: false}}} =
+               Extension.config(enabled: true, json: false)
     end
 
     test "merges custom html config with defaults" do
@@ -90,16 +92,24 @@ defmodule TableauRedirectsExtensionTest do
     end
 
     test "returns error for invalid html shortcut type" do
-      assert {:error, "html configuration must be a map or boolean"} = Extension.config(html: "not a map")
+      assert {:error, "html configuration must be a map or boolean"} =
+               Extension.config(html: "not a map")
     end
 
     test "returns error for invalid json shortcut type" do
-      assert {:error, "json configuration must be a map or boolean"} = Extension.config(json: "not a map")
+      assert {:error, "json configuration must be a map or boolean"} =
+               Extension.config(json: "not a map")
     end
 
     test "warns when extension enabled but both outputs disabled" do
       assert capture_log(fn ->
-               assert {:ok, config} = Extension.config(enabled: true, html: [enabled: false], json: [enabled: false])
+               assert {:ok, config} =
+                        Extension.config(
+                          enabled: true,
+                          html: [enabled: false],
+                          json: [enabled: false]
+                        )
+
                assert config.enabled == false
              end) =~ "[TableauRedirectsExtension] Extension disabled: no outputs enabled"
     end
@@ -110,15 +120,18 @@ defmodule TableauRedirectsExtensionTest do
     end
 
     test "preserves file extensions without adding trailing slash" do
-      assert {:ok, %{redirects: %{"/old.html" => "/new/"}}} = Extension.config(redirects: %{"/old.html" => "/new/"})
+      assert {:ok, %{redirects: %{"/old.html" => "/new/"}}} =
+               Extension.config(redirects: %{"/old.html" => "/new/"})
     end
 
     test "treats /index.html as directory path" do
-      assert {:ok, %{redirects: %{"/old/" => "/new/"}}} = Extension.config(redirects: %{"/old/index.html" => "/new/"})
+      assert {:ok, %{redirects: %{"/old/" => "/new/"}}} =
+               Extension.config(redirects: %{"/old/index.html" => "/new/"})
     end
 
     test "normalizes paths without extensions to directories" do
-      assert {:ok, %{redirects: %{"/no-ext/" => "/new/"}}} = Extension.config(redirects: %{"no-ext" => "/new/"})
+      assert {:ok, %{redirects: %{"/no-ext/" => "/new/"}}} =
+               Extension.config(redirects: %{"no-ext" => "/new/"})
     end
 
     test "preserves various file extensions" do
@@ -149,7 +162,8 @@ defmodule TableauRedirectsExtensionTest do
     end
 
     test "allows custom redirect message" do
-      assert {:ok, %{html: %{message: "Custom {{ url }}"}}} = Extension.config(html: [message: "Custom {{ url }}"])
+      assert {:ok, %{html: %{message: "Custom {{ url }}"}}} =
+               Extension.config(html: [message: "Custom {{ url }}"])
     end
 
     test "allows custom external redirect message" do

@@ -1,7 +1,7 @@
 # Using Redirects with Plug
 
-The JSON output from TableauRedirectsExtension can be used to create a Plug that
-handles redirects in your Phoenix or Plug application.
+The JSON output from TableauRedirectsExtension can be used to create a Plug
+that handles redirects in your Phoenix or Plug application.
 
 ## JSON Format
 
@@ -35,10 +35,10 @@ The `redirects.json` file has the following structure:
 
 Fields:
 
-- **from:** array of URL paths that should redirect.
-- **type:** `"path"` = directory-like; `"file"` = exact file match.
-- **to:** destination URI.
-- **target_type:** `"internal"` = same-site path; `"external"` = full URL.
+- **`from`:** array of URL paths that should redirect.
+- **`type`:** `"path"` = directory-like; `"file"` = exact file match.
+- **`to`:** destination URI.
+- **`target_type`:** `"internal"` = same-site path; `"external"` = full URL.
 
 Directory-style entries include three variants (bare, trailing slash,
 index.html). File entries list only the exact path.
@@ -103,8 +103,8 @@ end
 
 ## Runtime Reload Support
 
-For applications that need to reload redirects without recompiling, extract the
-Agent into a separate module:
+For applications that need to reload redirects without recompiling, extract
+the Agent into a separate module:
 
 ```elixir
 defmodule MyApp.Redirects do
@@ -189,34 +189,50 @@ MyApp.Redirects.reload()
 
 - The compile-time version (`@redirect_map`) is faster but requires
   recompilation when redirects change
-- The runtime version allows reloading redirects with `MyApp.Redirects.reload()`
+
+- The runtime version allows reloading redirects with
+  `MyApp.Redirects.reload()`
+
 - Map lookups are very efficient for typical redirect counts (dozens to
   thousands)
+
 - The plug should be placed early in your pipeline to avoid unnecessary
   processing
-- External redirects (starting with `http://` or `https://`) work automatically
+
+- External redirects (starting with `http://` or `https://`) work
+  automatically
+
 - The `permanent_redirects` key indicates these are 301 (permanent) redirects
-- Target values in the JSON are absolute paths (starting with `/`) for internal
-  redirects and full URLs (starting with `http://` or `https://`) for external
-  redirects
+
+- Target values in the JSON are absolute paths (starting with `/`) for
+  internal redirects and full URLs (starting with `http://` or `https://`) for
+  external redirects
+
 - Redirects match exact paths only; the `from` array contains the three
   canonical variants for directory-style paths (bare, trailing slash,
   index.html) and the exact path for files. This is not prefix matching.
+
 - Query strings are not included in the path match but are automatically
   preserved by most browsers. To explicitly preserve query strings:
+
   ```elixir
   redirect_to =
     if conn.query_string == "",
       do: target,
       else: target <> "?" <> conn.query_string
   ```
+
 - Consider emitting telemetry events for monitoring redirect usage:
+
   ```elixir
   :telemetry.execute([:myapp, :redirect], %{count: 1}, %{from: conn.request_path, to: redirect_to})
   ```
+
 - Path normalization (percent-encoding, trailing slashes) should match your
   site's URL structure; the generator normalizes paths consistently
+
 - For absolute URLs in the Location header (preferred by some clients):
+
   ```elixir
   target = 
     conn

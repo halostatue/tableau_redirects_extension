@@ -1,13 +1,12 @@
 defmodule TableauRedirectsExtension.MixProject do
   use Mix.Project
 
-  @app :tableau_redirects_extension
   @project_url "https://github.com/halostatue/tableau_redirects_extension"
-  @version "1.0.0"
+  @version "1.0.1"
 
   def project do
     [
-      app: @app,
+      app: :tableau_redirects_extension,
       description:
         "A Tableau extension for generating redirects because Coolr URIs don't change https://www.w3.org/Provider/Style/URI",
       version: @version,
@@ -23,16 +22,17 @@ defmodule TableauRedirectsExtension.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
         plt_add_apps: [:mix],
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt"
+        plt_local_path: "priv/plts/project",
+        plt_core_path: "priv/plts/core"
+      ],
+      hex: [
+        ignore_advisories: hex_ignore_advisories()
       ]
     ]
   end
 
   def application do
-    [
-      extra_applications: [:logger]
-    ]
+    [extra_applications: [:logger]]
   end
 
   def cli do
@@ -64,14 +64,17 @@ defmodule TableauRedirectsExtension.MixProject do
 
   defp deps do
     [
-      {:tableau, "~> 0.28"},
+      {:tableau, "~> 0.30", optional: true},
+      {:mdex, "~> 0.14", optional: true},
       {:castore, "~> 1.0", optional: true},
       {:credo, "~> 1.0", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},
-      {:excoveralls, "~> 0.18", only: [:test]},
+      {:excoveralls, "~> 0.18", only: [:dev, :test]},
       {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
-      {:temple, "~> 0.13", only: [:test]}
+      {:sobelow, "~> 0.14", only: [:dev, :test]},
+      {:temple, "~> 0.13", only: [:test]},
+      {:usage_rules, "~> 1.3", only: [:dev, :test]}
     ]
   end
 
@@ -84,10 +87,7 @@ defmodule TableauRedirectsExtension.MixProject do
         "CODE_OF_CONDUCT.md": [filename: "CODE_OF_CONDUCT", title: "Code of Conduct"],
         "CHANGELOG.md": [filename: "CHANGELOG", title: "CHANGELOG"],
         "LICENCE.md": [filename: "LICENCE", title: "Licence"],
-        "licences/APACHE-2.0.txt": [
-          filename: "APACHE-2.0",
-          title: "Apache License, version 2.0"
-        ],
+        "licences/APACHE-2.0.txt": [filename: "APACHE-2.0", title: "Apache License, version 2.0"],
         "licences/dco.txt": [filename: "dco", title: "Developer Certificate of Origin"],
         "guides/nginx.md": [title: "Using Redirects with nginx"],
         "guides/caddy.md": [title: "Using Redirects with Caddy"],
@@ -98,7 +98,7 @@ defmodule TableauRedirectsExtension.MixProject do
       ],
       source_ref: "v#{@version}",
       source_url: @project_url,
-      canonical: "https://hexdocs.pm/#{@app}"
+      canonical: "https://tableau-redirects-extension.hexdocs.pm/"
     ]
   end
 
@@ -106,5 +106,9 @@ defmodule TableauRedirectsExtension.MixProject do
     [
       tool: ExCoveralls
     ]
+  end
+
+  defp hex_ignore_advisories do
+    []
   end
 end

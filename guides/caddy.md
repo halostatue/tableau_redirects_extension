@@ -35,11 +35,11 @@ The `redirects.json` file has the following structure:
 
 Fields:
 
-- **from:** array of URL paths that should redirect.
-- **type:** `"path"` = directory-like (consumers treat matches as directory
+- **`from`:** array of URL paths that should redirect.
+- **`type`:** `"path"` = directory-like (consumers treat matches as directory
   root); `"file"` = exact file match.
-- **to:** destination URI.
-- **target_type:** `"internal"` = same-site path; `"external"` = full URL.
+- **`to`:** destination URI.
+- **`target_type`:** `"internal"` = same-site path; `"external"` = full URL.
 
 Directory-style entries should include the variants: bare, trailing-slash, and
 index.html. File entries should list the exact path.
@@ -159,8 +159,9 @@ example.com {
 - The generated JSON only includes redirect routes; add a catch-all route for
   serving content.
 - Use `caddy adapt` to validate JSON configuration before running.
-- Escape or quote paths containing spaces or special characters when generating
-  `Caddyfile` snippets.
-- For large numbers of redirects, consider a dedicated redirects server or other
-  approaches to avoid performance issues with tens of thousands of routes.
+- Escape or quote paths containing spaces or special characters when
+  generating `Caddyfile` snippets.
+- For large numbers of redirects, consider a dedicated redirects server or
+  other approaches to avoid performance issues with tens of thousands of
+  routes.
 - Add error handling to generation scripts to catch malformed JSON.

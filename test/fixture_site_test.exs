@@ -1,5 +1,5 @@
 defmodule TableauRedirectsExtension.FixtureSiteTest do
-  use ExUnit.Case
+  use ExUnit.Case, async: true
 
   import ExUnit.CaptureLog
 
@@ -41,7 +41,7 @@ defmodule TableauRedirectsExtension.FixtureSiteTest do
 
     TableauRedirectsExtension.FixtureBuilder.build()
 
-    # Build base_path fixture site
+    # Build `base_path` fixture site
     Application.put_env(:tableau, TableauRedirectsExtension,
       enabled: true,
       redirects: %{"/old/" => "/test/"}
@@ -174,7 +174,11 @@ defmodule TableauRedirectsExtension.FixtureSiteTest do
              end)
 
       assert Enum.any?(redirects, fn r ->
-               r["from"] == ["/blog/old-section", "/blog/old-section/", "/blog/old-section/index.html"] and
+               r["from"] == [
+                 "/blog/old-section",
+                 "/blog/old-section/",
+                 "/blog/old-section/index.html"
+               ] and
                  r["type"] == "path" and
                  r["to"] == "/posts/old-post/#section" and
                  r["target_type"] == "internal"
